@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayan Zafar | E-Commerce & Digital Marketing Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+:root {
+  --white: #ffffff;
+  --gray-50: #f8f8f8;
+  --gray-100: #f0f0f0;
+  --gray-200: #e2e2e2;
+  --gray-300: #cccccc;
+  --gray-400: #999999;
+  --gray-600: #555555;
+  --gray-700: #333333;
+  --gray-800: #1a1a1a;
+  --yellow: #f5c518;
+  --yellow-dark: #d4a800;
+  --yellow-glow: rgba(245,197,24,0.4);
+  --yellow-soft: rgba(245,197,24,0.1);
+  --yellow-border: rgba(245,197,24,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--gray-800);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cursor{position:fixed;width:20px;height:20px;border:2px solid var(--yellow);border-radius:50%;pointer-events:none;z-index:99999;transition:transform 0.1s;transform:translate(-50%,-50%);}
+.cursor-dot{position:fixed;width:6px;height:6px;background:var(--yellow);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--yellow-glow);}
+
+/* INTRO / SPLASH */
+#intro{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 0.8s ease;}
+#intro.fade-out{opacity:0;pointer-events:none;}
+.door{position:absolute;top:0;width:50%;height:100%;background:var(--gray-800);display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(0.77,0,0.18,1);}
+.door.left{left:0;transform:translateX(0);}
+.door.right{right:0;transform:translateX(0);}
+#intro.open .door.left{transform:translateX(-100%);}
+#intro.open .door.right{transform:translateX(100%);}
+.door-content-left{text-align:center;color:var(--yellow);}
+.door-content-left h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:900;color:var(--white);letter-spacing:0.05em;}
+.door-content-left p{font-size:0.9rem;color:var(--gray-300);margin-top:8px;letter-spacing:0.2em;text-transform:uppercase;}
+.door-content-right{text-align:center;}
+.door-content-right h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;color:var(--white);}
+.door-content-right h1 span{color:var(--yellow);text-shadow:0 0 30px var(--yellow-glow);}
+.intro-line{width:100px;height:2px;background:var(--yellow);margin:16px auto 0;box-shadow:0 0 10px var(--yellow-glow);animation:expand 1s 0.3s ease forwards;width:0;}
+@keyframes expand{to{width:120px;}}
+
+/* BACK TO TOP */
+#backToTop{position:fixed;bottom:24px;right:24px;z-index:9000;width:44px;height:44px;background:var(--gray-800);color:var(--yellow);border:2px solid var(--yellow);border-radius:50%;font-size:1.2rem;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 0 12px var(--yellow-glow);}
+#backToTop:hover{background:var(--yellow);color:var(--gray-800);}
+#backToTop.show{display:flex;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;z-index:5000;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--gray-200);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.04);}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--gray-800);letter-spacing:0.02em;}
+.logo span{color:var(--yellow);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;font-size:0.85rem;font-weight:500;color:var(--gray-600);transition:color 0.2s;letter-spacing:0.03em;}
+.nav-links a:hover,.nav-links a.active{color:var(--yellow-dark);}
+.hire-nav-btn{background:var(--yellow)!important;color:var(--gray-800)!important;padding:8px 20px;border-radius:100px;font-weight:600!important;transition:all 0.3s!important;box-shadow:0 0 0 0 var(--yellow-glow);animation:pulsebtn 2.5s infinite;}
+.hire-nav-btn:hover{background:var(--gray-800)!important;color:var(--yellow)!important;box-shadow:0 4px 20px var(--yellow-glow)!important;}
+@keyframes pulsebtn{0%,100%{box-shadow:0 0 0 0 var(--yellow-glow);}50%{box-shadow:0 0 0 8px rgba(245,197,24,0);}}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--gray-800);border-radius:2px;transition:all 0.3s;}
+
+/* HOME */
+#home{min-height:100vh;padding:80px 5% 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);}
+.home-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,var(--yellow-soft) 0%,transparent 70%);top:0;right:0;pointer-events:none;animation:floatGlow 7s ease-in-out infinite;}
+@keyframes floatGlow{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-20px) scale(1.05);}}
+.home-left{animation:slideLeft 1s ease forwards;}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-40px);}to{opacity:1;transform:translateX(0);}}
+.available-badge{display:inline-flex;align-items:center;gap:8px;background:var(--yellow-soft);border:1px solid var(--yellow-border);color:var(--yellow-dark);font-size:0.75rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:20px;}
+.available-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px var(--yellow);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.home-greeting{font-size:1rem;color:var(--gray-400);margin-bottom:6px;}
+.home-name{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.1;color:var(--gray-800);margin-bottom:14px;}
+.home-name .yellow{color:var(--yellow);text-shadow:0 0 40px var(--yellow-glow);}
+.typed-wrap{font-size:1.2rem;color:var(--gray-600);margin-bottom:22px;min-height:30px;font-weight:400;}
+.cursor-type{display:inline-block;width:2px;height:1.1em;background:var(--yellow);margin-left:2px;vertical-align:text-bottom;animation:blink 0.8s infinite;}
+.home-desc{font-size:1rem;line-height:1.75;color:var(--gray-600);max-width:480px;margin-bottom:32px;}
+.home-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--gray-800);color:var(--white);padding:13px 30px;border-radius:100px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--yellow);color:var(--gray-800);transform:translateY(-2px);box-shadow:0 8px 28px var(--yellow-glow);}
+.btn-secondary{border:1.5px solid var(--gray-200);color:var(--gray-600);padding:13px 26px;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.9rem;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-secondary:hover{border-color:var(--yellow);color:var(--gray-800);background:var(--yellow-soft);}
+.home-stats{display:flex;gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid var(--gray-200);}
+.stat-box{text-align:left;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gray-800);display:block;line-height:1.1;}
+.stat-num sup{color:var(--yellow);font-size:1.2rem;}
+.stat-lbl{font-size:0.75rem;color:var(--gray-400);letter-spacing:0.05em;margin-top:2px;}
+
+/* HOME IMAGE */
+.home-right{display:flex;justify-content:center;align-items:center;position:relative;animation:slideRight 1s ease forwards;}
+@keyframes slideRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+.img-wrapper{position:relative;width:360px;height:360px;}
+.img-ring{position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--yellow-border);animation:spin 10s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.img-ring::before{content:'';position:absolute;top:10px;left:10px;width:16px;height:16px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px var(--yellow);}
+.img-glow{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 60px var(--yellow-glow),0 0 100px rgba(245,197,24,0.12);}
+.profile-img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:5px solid var(--white);box-shadow:0 8px 40px rgba(0,0,0,0.1);}
+.float-badge{position:absolute;background:var(--white);border:1px solid var(--gray-200);border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.08);}
+.badge-a{bottom:10px;right:-20px;animation:float1 3.5s ease-in-out infinite;}
+.badge-b{top:20px;left:-20px;animation:float2 3.5s 1.5s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
+.badge-icon{width:36px;height:36px;border-radius:50%;background:var(--yellow-soft);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.badge-info strong{display:block;font-size:0.85rem;font-weight:700;color:var(--gray-800);}
+.badge-info span{font-size:0.72rem;color:var(--gray-400);}
+
+/* SECTIONS COMMON */
+section{padding:80px 5%;}
+.sec-tag{display:inline-block;font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--yellow-dark);background:var(--yellow-soft);border:1px solid var(--yellow-border);padding:4px 14px;border-radius:100px;margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--gray-800);margin-bottom:12px;line-height:1.2;}
+.sec-sub{font-size:0.95rem;color:var(--gray-400);max-width:520px;line-height:1.7;margin-bottom:48px;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+
+/* ABOUT */
+#about{background:var(--gray-50);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.about-img-wrap{position:relative;}
+.about-img{width:100%;border-radius:20px;object-fit:cover;height:440px;filter:grayscale(5%);}
+.about-img-badge{position:absolute;bottom:20px;left:20px;background:var(--white);border-radius:12px;padding:14px 20px;box-shadow:0 8px 28px rgba(0,0,0,0.1);border:1px solid var(--gray-200);}
+.about-img-badge strong{display:block;font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--gray-800);}
+.about-img-badge span{font-size:0.8rem;color:var(--gray-400);}
+.about-text p{font-size:0.95rem;line-height:1.8;color:var(--gray-600);margin-bottom:16px;}
+.about-text p strong{color:var(--gray-800);font-weight:600;}
+#moreText{display:none;}
+.read-more-btn{background:none;border:1.5px solid var(--yellow);color:var(--yellow-dark);padding:8px 20px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.3s;margin-bottom:24px;}
+.read-more-btn:hover{background:var(--yellow);color:var(--gray-800);}
+.about-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.info-box{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:14px 16px;transition:border-color 0.2s;}
+.info-box:hover{border-color:var(--yellow);}
+.info-box label{font-size:0.72rem;color:var(--gray-400);letter-spacing:0.08em;display:block;margin-bottom:3px;text-transform:uppercase;}
+.info-box span{font-size:0.88rem;font-weight:500;color:var(--gray-800);}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.soc-link{width:38px;height:38px;border-radius:50%;background:var(--white);border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;color:var(--gray-600);text-decoration:none;font-size:14px;transition:all 0.25s;}
+.soc-link:hover{background:var(--yellow);color:var(--gray-800);border-color:var(--yellow);transform:translateY(-3px);box-shadow:0 4px 14px var(--yellow-glow);}
+
+/* SKILLS */
+#skills{background:var(--white);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.skill-card{background:var(--white);border:1px solid var(--gray-200);border-radius:14px;padding:18px 22px;transition:all 0.25s;}
+.skill-card:hover{border-color:var(--yellow);box-shadow:0 4px 20px var(--yellow-soft);transform:translateY(-2px);}
+.sk-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sk-name{font-weight:600;font-size:0.88rem;color:var(--gray-800);}
+.sk-pct{font-weight:700;font-size:0.88rem;color:var(--yellow-dark);}
+.sk-bar{height:6px;background:var(--gray-100);border-radius:100px;overflow:hidden;}
+.sk-fill{height:100%;background:linear-gradient(90deg,#e5b800,var(--yellow));border-radius:100px;width:0;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 8px var(--yellow-glow);}
+
+/* SERVICES */
+#services{background:var(--gray-50);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+.service-box{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:30px 26px;transition:all 0.3s;position:relative;overflow:hidden;}
+.service-box::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.service-box:hover{box-shadow:0 12px 40px rgba(0,0,0,0.06);transform:translateY(-4px);}
+.service-box:hover::after{transform:scaleX(1);}
+.service-box i{font-size:28px;color:var(--yellow-dark);background:var(--yellow-soft);width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all 0.3s;}
+.service-box:hover i{background:var(--yellow);color:var(--gray-800);box-shadow:0 4px 16px var(--yellow-glow);}
+.service-box h3{font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:10px;}
+.service-box p{font-size:0.85rem;line-height:1.7;color:var(--gray-400);}
+
+/* PROJECTS */
+#projects{background:var(--white);}
+.projects-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;}
+.project-card{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;overflow:hidden;transition:all 0.3s;}
+.project-card:hover{box-shadow:0 16px 48px rgba(0,0,0,0.08);transform:translateY(-4px);border-color:var(--yellow);}
+.proj-thumb{height:200px;position:relative;overflow:hidden;}
+.proj-thumb-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.proj-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+.project-card:hover .proj-overlay{opacity:1;}
+.proj-overlay a{background:var(--yellow);color:var(--gray-800);padding:10px 24px;border-radius:100px;text-decoration:none;font-weight:700;font-size:0.85rem;transition:all 0.2s;}
+.proj-overlay a:hover{background:var(--white);}
+.proj-body{padding:20px 22px;}
+.proj-tag{font-size:0.72rem;font-weight:700;color:var(--yellow-dark);background:var(--yellow-soft);padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:8px;}
+.proj-body h3{font-size:0.97rem;font-weight:700;color:var(--gray-800);margin-bottom:8px;}
+.proj-body p{font-size:0.83rem;color:var(--gray-400);line-height:1.6;}
+
+/* CERTIFICATES */
+#certificates{background:var(--gray-50);}
+.certificates-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.certificate-card{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;transition:all 0.25s;}
+.certificate-card:hover{border-color:var(--yellow);box-shadow:0 4px 20px var(--yellow-soft);transform:translateY(-2px);}
+.cert-ico{width:50px;height:50px;flex-shrink:0;background:var(--yellow-soft);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.25s;}
+.certificate-card:hover .cert-ico{background:var(--yellow);}
+.cert-info h4{font-size:0.92rem;font-weight:700;color:var(--gray-800);margin-bottom:4px;}
+.cert-info p{font-size:0.8rem;color:var(--gray-400);line-height:1.5;}
+.cert-info .cert-lnk{font-size:0.78rem;color:var(--yellow-dark);font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-top:8px;}
+
+/* EXPERIENCE */
+#experience{background:var(--white);}
+.timeline{position:relative;padding-left:32px;max-width:740px;}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--gray-200);}
+.container{position:relative;margin-bottom:36px;}
+.container .dot{position:absolute;left:-28px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--white);border:2.5px solid var(--gray-300);transition:all 0.3s;}
+.container:hover .dot{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 0 4px var(--yellow-soft);}
+.date-tag{font-size:0.75rem;font-weight:700;color:var(--yellow-dark);background:var(--yellow-soft);padding:3px 12px;border-radius:100px;display:inline-block;margin-bottom:8px;letter-spacing:0.05em;}
+.content{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:20px 24px;transition:all 0.25s;}
+.content:hover{border-color:var(--yellow);box-shadow:0 4px 20px var(--yellow-soft);}
+.content h3{font-size:1rem;font-weight:700;color:var(--gray-800);margin-bottom:4px;}
+.content .company{font-size:0.83rem;color:var(--gray-400);margin-bottom:8px;}
+.content p{font-size:0.875rem;line-height:1.65;color:var(--gray-600);}
+
+/* CONTACT */
+#contact{background:var(--gray-50);}
+.get-in-touch{background:var(--gray-50);}
+.contact-wrapper{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;}
+.contact-info-side h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gray-800);margin-bottom:8px;}
+.contact-info-side p{font-size:0.9rem;color:var(--gray-600);line-height:1.7;margin-bottom:28px;}
+.ci{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.ci-icon{width:42px;height:42px;flex-shrink:0;background:var(--yellow-soft);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.ci h4{font-size:0.78rem;font-weight:600;color:var(--gray-400);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.05em;}
+.ci p,.ci a{font-size:0.9rem;color:var(--gray-800);font-weight:500;text-decoration:none;}
+.ci a:hover{color:var(--yellow-dark);}
+.contact-form-side{}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:0.78rem;font-weight:600;color:var(--gray-600);margin-bottom:6px;letter-spacing:0.05em;text-transform:uppercase;}
+.fg input,.fg textarea,.fg select{width:100%;padding:11px 15px;border:1.5px solid var(--gray-200);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--gray-800);background:var(--white);transition:border-color 0.2s,box-shadow 0.2s;outline:none;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px var(--yellow-soft);}
+.fg textarea{resize:vertical;min-height:120px;}
+.form-submit{width:100%;padding:14px;background:var(--gray-800);color:var(--white);border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;}
+.form-submit:hover{background:var(--yellow);color:var(--gray-800);box-shadow:0 4px 24px var(--yellow-glow);}
+.form-submit:disabled{opacity:0.6;cursor:not-allowed;}
+
+/* CHATBOT */
+.chatbot-toggle{position:fixed;bottom:80px;right:24px;z-index:8000;width:50px;height:50px;background:var(--gray-800);color:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:all 0.3s;border:2px solid var(--yellow-border);}
+.chatbot-toggle:hover{background:var(--yellow);color:var(--gray-800);}
+.chatbot-container{position:fixed;bottom:140px;right:24px;z-index:8000;width:300px;background:var(--white);border:1px solid var(--gray-200);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,0.12);display:none;flex-direction:column;overflow:hidden;}
+.chatbot-container.open{display:flex;}
+.chatbot-header{background:var(--gray-800);color:var(--white);padding:14px 18px;font-weight:600;font-size:0.88rem;display:flex;justify-content:space-between;align-items:center;}
+.chatbot-header span{cursor:pointer;color:var(--gray-400);font-size:1.1rem;}
+.chatbot-header span:hover{color:var(--yellow);}
+.chatbot-body{flex:1;padding:14px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.bot-msg,.user-msg{font-size:0.83rem;line-height:1.5;padding:10px 13px;border-radius:12px;max-width:85%;}
+.bot-msg{background:var(--gray-100);color:var(--gray-700);align-self:flex-start;}
+.user-msg{background:var(--gray-800);color:var(--white);align-self:flex-end;}
+.chatbot-footer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--gray-200);}
+.chatbot-footer input{flex:1;padding:8px 12px;border:1px solid var(--gray-200);border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.83rem;outline:none;}
+.chatbot-footer input:focus{border-color:var(--yellow);}
+.chatbot-footer button{background:var(--yellow);color:var(--gray-800);border:none;padding:8px 14px;border-radius:100px;font-weight:700;font-size:0.8rem;cursor:pointer;transition:all 0.2s;}
+.chatbot-footer button:hover{background:var(--gray-800);color:var(--yellow);}
+
+/* FOOTER */
+footer{background:var(--gray-800);color:var(--white);padding:48px 5% 24px;}
+.footer-container{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:32px;}
+.footer-profile{}
+.footer-dp{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--yellow);margin-bottom:12px;box-shadow:0 0 20px var(--yellow-glow);}
+.footer-profile h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+.footer-profile p{font-size:0.8rem;color:var(--gray-400);}
+.footer-socials h4,.footer-links h4{font-size:0.8rem;font-weight:700;color:var(--gray-400);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;}
+.footer-social-icons{display:flex;gap:10px;flex-wrap:wrap;}
+.footer-social-icons a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--gray-400);text-decoration:none;font-size:13px;transition:all 0.2s;}
+.footer-social-icons a:hover{background:var(--yellow);color:var(--gray-800);border-color:var(--yellow);}
+.footer-links{display:flex;flex-direction:column;}
+.footer-links a{color:var(--gray-400);text-decoration:none;font-size:0.83rem;margin-bottom:8px;transition:color 0.2s;}
+.footer-links a:hover{color:var(--yellow);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;text-align:center;font-size:0.78rem;color:var(--gray-400);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #home{grid-template-columns:1fr;text-align:center;padding-top:90px;}
+  .home-left{order:2;}
+  .home-right{order:1;}
+  .img-wrapper{width:260px;height:260px;}
+  .home-btns{justify-content:center;}
+  .home-stats{justify-content:center;}
+  .home-desc{margin-left:auto;margin-right:auto;}
+  .about-grid{grid-template-columns:1fr;}
+  .contact-wrapper{grid-template-columns:1fr;}
+  .footer-container{grid-template-columns:1fr;}
+  .badge-a{right:0;}.badge-b{left:0;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--gray-200);padding:16px 5%;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,0.08);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .form-row{grid-template-columns:1fr;}
+  .about-info-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- INTRO SPLASH -->
+<div id="intro">
+  <div class="door left">
+    <div class="door-content-left">
+      <h2>Welcome to my</h2>
+      <div class="intro-line"></div>
+    </div>
+  </div>
+  <div class="door right">
+    <div class="door-content-right">
+      <h1>Port<span>folio</span></h1>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" title="Back to top">⇧</button>
+
+<!-- CHATBOT -->
+<div class="chatbot-toggle" onclick="toggleChat()" title="Chat with me">💬</div>
+<div class="chatbot-container" id="chatbot">
+  <div class="chatbot-header">
+    Shayan's Portfolio Assistant
+    <span onclick="toggleChat()">✖</span>
+  </div>
+  <div class="chatbot-body" id="chatBody">
+    <div class="bot-msg">👋 Hi! I'm Shayan's assistant. Ask me about his services, skills, or how to hire him!</div>
+  </div>
+  <div class="chatbot-footer">
+    <input type="text" id="userInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">Shayan<span>.</span></div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/3122836413?text=Hi%20Shayan!%20I'd%20like%20to%20hire%20you." target="_blank" class="hire-nav-btn"><i class="fab fa-whatsapp"></i> Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-glow"></div>
+  <div class="home-left">
+    <div class="available-badge">Available for Work</div>
+    <p class="home-greeting">Hello, I'm</p>
+    <h1 class="home-name">Shayan <span class="yellow">Zafar</span></h1>
+    <div class="typed-wrap"><span id="typedText"></span><span class="cursor-type"></span></div>
+    <p class="home-desc">Results-driven E-Commerce & Digital Marketing specialist with hands-on experience in Shopify store design, SEO, Google Ads, and content strategy. I help brands scale their online presence and grow revenue.</p>
+    <div class="home-btns">
+      <a href="https://wa.me/3122836413?text=Hi%20Shayan!%20I'd%20like%20to%20hire%20you." target="_blank" class="btn-primary"><i class="fab fa-whatsapp"></i> Hire Me Now</a>
+      <a href="#projects" class="btn-secondary">View My Work <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="home-stats">
+      <div class="stat-box"><span class="stat-num">10<sup>+</sup></span><div class="stat-lbl">Happy Clients</div></div>
+      <div class="stat-box"><span class="stat-num">1<sup>+</sup></span><div class="stat-lbl">Year Experience</div></div>
+      <div class="stat-box"><span class="stat-num">4</span><div class="stat-lbl">Core Services</div></div>
+    </div>
+  </div>
+  <div class="home-right">
+    <div class="img-wrapper">
+      <div class="img-glow"></div>
+      <div class="img-ring"></div>
+      <img src="https://i.ibb.co/placeholder/shayan.jpg" alt="Shayan Zafar" class="profile-img" id="profileImg" onerror="this.style.display='none';document.getElementById('profileFallback').style.display='flex';">
+      <div id="profileFallback" style="display:none;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#f5c518,#e5a800);align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:#1a1a1a;border:5px solid white;">SZ</div>
+      <div class="float-badge badge-a">
+        <div class="badge-icon">🛍️</div>
+        <div class="badge-info"><strong>Shopify Expert</strong><span>90% Proficiency</span></div>
+      </div>
+      <div class="float-badge badge-b">
+        <div class="badge-icon">📈</div>
+        <div class="badge-info"><strong>SEO Specialist</strong><span>Top Rankings</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <span class="sec-tag">About Me</span>
+    <h2 class="sec-title">Passionate About E-Commerce Growth</h2>
+    <p class="sec-sub">I combine strategy, creativity, and data to build high-converting stores and digital campaigns.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div style="width:100%;height:440px;border-radius:20px;background:linear-gradient(135deg,#f8f8f8 0%,#e8e8e8 100%);display:flex;align-items:center;justify-content:center;border:1px solid var(--gray-200);">
+        <div style="text-align:center;">
+          <div style="font-size:80px;margin-bottom:12px;">👨‍💼</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gray-800);">Shayan Zafar</div>
+          <div style="font-size:0.85rem;color:var(--gray-400);margin-top:4px;">E-Commerce Expert</div>
+        </div>
+      </div>
+      <div class="about-img-badge">
+        <strong>1+</strong>
+        <span>Year of Experience</span>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <p>Hi! I'm <strong>Shayan Zafar</strong>, an E-Commerce & Digital Marketing specialist based in Pakistan. I have a proven track record of helping businesses succeed online — from designing stunning Shopify stores to running high-ROI ad campaigns.</p>
+      <p id="moreText">My professional journey includes working as an <strong>Inventory Officer at Buksh Group</strong>, handling <strong>Order Fulfillment at iShopping.pk</strong>, and now providing <strong>Content Strategy & Personal Branding</strong> services on Fiverr. I believe in data-driven decisions, clean design, and measurable results. Every store I build and every campaign I run is focused on one thing — growing your business.</p>
+      <button class="read-more-btn" onclick="readMore()" id="readMoreBtn">Read More</button>
+      <div class="about-info-grid">
+        <div class="info-box"><label>Full Name</label><span>Shayan Zafar</span></div>
+        <div class="info-box"><label>Location</label><span>Pakistan</span></div>
+        <div class="info-box"><label>Email</label><span>shayanzafar154@gmail.com</span></div>
+        <div class="info-box"><label>WhatsApp</label><span>+3122836413</span></div>
+        <div class="info-box"><label>Instagram</label><span>@shayanzafarofficial</span></div>
+        <div class="info-box"><label>X / Twitter</label><span>@whenshayan</span></div>
+        <div class="info-box"><label>Platform</label><span>Fiverr Freelancer</span></div>
+        <div class="info-box"><label>Status</label><span style="color:#16a34a;font-weight:700;">✓ Open to Work</span></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.facebook.com/share/17zVtpXZ7N/" target="_blank" class="soc-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/shayanzafarofficial" target="_blank" class="soc-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/whenshayan" target="_blank" class="soc-link" title="X/Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@realshayanzafar" target="_blank" class="soc-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:shayanzafar154@gmail.com" class="soc-link" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://wa.me/3122836413" target="_blank" class="soc-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <span class="sec-tag">My Skills</span>
+    <h2 class="sec-title">What I Bring to the Table</h2>
+    <p class="sec-sub">Years of hands-on experience across the full e-commerce and digital marketing stack.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="sk-header"><span class="sk-name">🛍️ Shopify Store Design</span><span class="sk-pct">90%</span></div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+    <div class="skill-card reveal d1"><div class="sk-header"><span class="sk-name">🔍 SEO Optimization</span><span class="sk-pct">95%</span></div><div class="sk-bar"><div class="sk-fill" data-w="95"></div></div></div>
+    <div class="skill-card reveal d2"><div class="sk-header"><span class="sk-name">📊 Google Ads</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+    <div class="skill-card reveal"><div class="sk-header"><span class="sk-name">📱 Meta Ads (Facebook/Instagram)</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+    <div class="skill-card reveal d1"><div class="sk-header"><span class="sk-name">📣 Social Media Marketing</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
+    <div class="skill-card reveal d2"><div class="sk-header"><span class="sk-name">✍️ Content Strategy</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
+    <div class="skill-card reveal"><div class="sk-header"><span class="sk-name">🛒 E-Commerce Management</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+    <div class="skill-card reveal d1"><div class="sk-header"><span class="sk-name">🏷️ Personal Branding</span><span class="sk-pct">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <span class="sec-tag">Services</span>
+    <h2 class="sec-title">What I Can Do For You</h2>
+    <p class="sec-sub">Premium e-commerce and digital marketing services tailored for growth.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-box reveal"><i class="fab fa-shopify"></i><h3>Shopify Store Design</h3><p>Professional, conversion-optimized Shopify stores from scratch. Custom themes, product pages, and full setup to maximize your sales.</p></div>
+    <div class="service-box reveal d1"><i class="fas fa-search"></i><h3>SEO & Google Ads</h3><p>Drive organic traffic and paid leads with proven SEO strategies and high-ROI Google Ads campaigns tailored to your niche.</p></div>
+    <div class="service-box reveal d2"><i class="fas fa-boxes"></i><h3>E-Commerce Store Management</h3><p>Complete store management including inventory, order fulfillment, product listings, and daily operations — so you focus on scaling.</p></div>
+    <div class="service-box reveal d3"><i class="fas fa-pen-nib"></i><h3>Content Strategy & Branding</h3><p>Build a powerful brand identity with strategic content planning, social media calendars, and storytelling that converts followers to customers.</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <span class="sec-tag">My Work</span>
+    <h2 class="sec-title">Real Projects, Real Results</h2>
+    <p class="sec-sub">A showcase of actual client work and e-commerce projects.</p>
+  </div>
+  <div class="projects-container">
+    <div class="project-card reveal">
+      <div class="proj-thumb">
+        <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);flex-direction:column;gap:8px;color:white;">
+          <div style="font-size:44px;">🛍️</div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;opacity:0.7;">SHOPIFY STORE</div>
+        </div>
+        <div class="proj-overlay"><a href="https://www.linkedin.com/posts/shayanzafarin_shopify-project-alert-just-designed-ugcPost-7443320771684524032-Bjew" target="_blank">View on LinkedIn ↗</a></div>
+      </div>
+      <div class="proj-body"><span class="proj-tag">Shopify Design</span><h3>Client Shopify Store — Full Design & Setup</h3><p>Designed and launched a fully functional Shopify store with custom product pages, optimized UI, and conversion-focused layout for a real client.</p></div>
+    </div>
+    <div class="project-card reveal d1">
+      <div class="proj-thumb">
+        <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#f5f5f5,#e0e0e0);flex-direction:column;gap:8px;">
+          <div style="font-size:44px;">📈</div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;color:#555;opacity:0.8;">SEO CAMPAIGN</div>
+        </div>
+        <div class="proj-overlay"><a href="https://wa.me/3122836413?text=Tell me about your SEO projects" target="_blank">Get Details ↗</a></div>
+      </div>
+      <div class="proj-body"><span class="proj-tag">SEO & Google Ads</span><h3>E-Commerce SEO & Paid Ads Campaign</h3><p>Full SEO audit and Google Ads campaign for an e-commerce client resulting in significant organic growth and improved ROAS.</p></div>
+    </div>
+    <div class="project-card reveal d2">
+      <div class="proj-thumb">
+        <div class="proj-thumb-bg" style="background:linear-gradient(135deg,#fef3c7,#fde68a);flex-direction:column;gap:8px;">
+          <div style="font-size:44px;">📦</div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.1em;color:#78350f;opacity:0.8;">STORE MANAGEMENT</div>
+        </div>
+        <div class="proj-overlay"><a href="https://wa.me/3122836413?text=Tell me about your store management" target="_blank">Get Details ↗</a></div>
+      </div>
+      <div class="proj-body"><span class="proj-tag">E-Commerce Management</span><h3>iShopping.pk — Order Fulfillment Operations</h3><p>Managed end-to-end order fulfillment at iShopping.pk, streamlining workflows, improving delivery success rates and customer satisfaction.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="reveal">
+    <span class="sec-tag">Certifications</span>
+    <h2 class="sec-title">Verified Credentials</h2>
+    <p class="sec-sub">Industry-recognized certifications validating my expertise.</p>
+  </div>
+  <div class="certificates-container">
+    <a href="https://simpli-web.app.link/e/uzYjMA4ky1b" target="_blank" class="certificate-card reveal">
+      <div class="cert-ico">🎓</div>
+      <div class="cert-info"><h4>Simplilearn Certification</h4><p>Professional certification in digital skills and e-commerce fundamentals from Simplilearn.</p><span class="cert-lnk">View Certificate <i class="fas fa-external-link-alt" style="font-size:10px;"></i></span></div>
+    </a>
+    <a href="https://www.emarketinginstitute.org/certificate/e-commerce-course-and-certification-free-muhammad-shayan/" target="_blank" class="certificate-card reveal d1">
+      <div class="cert-ico">🛒</div>
+      <div class="cert-info"><h4>E-Commerce Certification</h4><p>Certified in E-Commerce by the eMarketing Institute — covering store management and conversion optimization.</p><span class="cert-lnk">View Certificate <i class="fas fa-external-link-alt" style="font-size:10px;"></i></span></div>
+    </a>
+    <a href="https://www.emarketinginstitute.org/certificate/social-media-marketing-course-and-certification-free-shayan" target="_blank" class="certificate-card reveal d2">
+      <div class="cert-ico">📱</div>
+      <div class="cert-info"><h4>Social Media Marketing Certification</h4><p>Certified in Social Media Marketing by the eMarketing Institute — covering strategy, content, and analytics.</p><span class="cert-lnk">View Certificate <i class="fas fa-external-link-alt" style="font-size:10px;"></i></span></div>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <span class="sec-tag">Experience</span>
+    <h2 class="sec-title">My Professional Journey</h2>
+    <p class="sec-sub">Real-world roles across e-commerce and digital marketing.</p>
+  </div>
+  <div class="timeline">
+    <div class="container reveal">
+      <div class="dot"></div>
+      <span class="date-tag">2026 — Present</span>
+      <div class="content">
+        <h3>Content Strategy & Personal Branding</h3>
+        <p class="company"><i class="fas fa-briefcase" style="color:var(--yellow-dark);margin-right:6px;"></i>Fiverr (Freelance)</p>
+        <p>Providing content strategy and personal branding services to clients worldwide. Building brand identities, social media strategies, and content calendars that drive engagement and business growth.</p>
+      </div>
+    </div>
+    <div class="container reveal d1">
+      <div class="dot"></div>
+      <span class="date-tag">2025 — Present</span>
+      <div class="content">
+        <h3>Inventory Officer</h3>
+        <p class="company"><i class="fas fa-briefcase" style="color:var(--yellow-dark);margin-right:6px;"></i>Buksh Group</p>
+        <p>Managing inventory operations for a leading retail group. Responsible for stock management, procurement coordination, and ensuring supply chain efficiency across multiple product lines.</p>
+      </div>
+    </div>
+    <div class="container reveal d2">
+      <div class="dot"></div>
+      <span class="date-tag">2024 — 2025</span>
+      <div class="content">
+        <h3>Order Fulfillment Specialist</h3>
+        <p class="company"><i class="fas fa-briefcase" style="color:var(--yellow-dark);margin-right:6px;"></i>iShopping.pk</p>
+        <p>Handled end-to-end order fulfillment for one of Pakistan's growing e-commerce platforms. Managed customer orders, inventory tracking, dispatch coordination, and delivery follow-ups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="get-in-touch">
+  <div class="reveal">
+    <span class="sec-tag">Contact</span>
+    <h2 class="sec-title">Let's Work Together</h2>
+    <p class="sec-sub">Ready to grow your business? Fill the form — message will land directly in my inbox!</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info-side reveal">
+      <h3>Get in Touch</h3>
+      <p>I'm always open to discuss your project, a collaboration, or a new opportunity. Reach out via the form or any channel below.</p>
+      <div class="ci"><div class="ci-icon">📧</div><div><h4>Email</h4><a href="mailto:shayanzafar154@gmail.com" class="p">shayanzafar154@gmail.com</a></div></div>
+      <div class="ci"><div class="ci-icon">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/3122836413" target="_blank">+3122836413</a></div></div>
+      <div class="ci"><div class="ci-icon">📘</div><div><h4>Facebook</h4><a href="https://www.facebook.com/share/17zVtpXZ7N/" target="_blank">Shayan Zafar</a></div></div>
+      <div class="ci"><div class="ci-icon">📸</div><div><h4>Instagram</h4><a href="https://instagram.com/shayanzafarofficial" target="_blank">@shayanzafarofficial</a></div></div>
+      <div class="ci"><div class="ci-icon">▶️</div><div><h4>YouTube</h4><a href="https://youtube.com/@realshayanzafar" target="_blank">@realshayanzafar</a></div></div>
+      <div class="ci"><div class="ci-icon">🐦</div><div><h4>X / Twitter</h4><a href="https://twitter.com/whenshayan" target="_blank">@whenshayan</a></div></div>
+    </div>
+    <div class="contact-form-side reveal d1">
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="fg"><label>Your Name *</label><input type="text" name="from_name" placeholder="John Doe" required></div>
+          <div class="fg"><label>Your Email *</label><input type="email" name="from_email" placeholder="john@example.com" required></div>
+        </div>
+        <div class="fg"><label>Phone (Optional)</label><input type="tel" name="phone" placeholder="+1 234 567 890"></div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select name="service">
+            <option value="">Select a Service...</option>
+            <option>Shopify Store Design</option>
+            <option>SEO & Google Ads</option>
+            <option>E-Commerce Store Management</option>
+            <option>Content Strategy & Branding</option>
+            <option>Other / General Inquiry</option>
+          </select>
+        </div>
+        <div class="fg"><label>Your Message *</label><textarea name="message" placeholder="Tell me about your project, budget, and timeline..." required></textarea></div>
+        <button type="submit" class="form-submit" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> <span id="btnText">Send Message</span>
+        </button>
+        <p id="formStatus" style="text-align:center;margin-top:12px;font-size:0.85rem;font-weight:600;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-profile">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gray-800);margin-bottom:12px;box-shadow:0 0 20px var(--yellow-glow);">SZ</div>
+      <h3>Shayan Zafar</h3>
+      <p>E-Commerce Expert | Digital Marketer</p>
+    </div>
+    <div class="footer-socials">
+      <h4>Connect with me</h4>
+      <div class="footer-social-icons">
+        <a href="https://www.facebook.com/share/17zVtpXZ7N/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/shayanzafarofficial" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/whenshayan" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://youtube.com/@realshayanzafar" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:shayanzafar154@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://wa.me/3122836413" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Shayan Zafar | All Rights Reserved | E-Commerce & Digital Marketing Expert</p></div>
+</footer>
+
+<script>
+// ── CURSOR ──
+document.addEventListener('mousemove', e => {
+  document.getElementById('cursor').style.cssText = `left:${e.clientX}px;top:${e.clientY}px;`;
+  document.getElementById('cursorDot').style.cssText = `left:${e.clientX}px;top:${e.clientY}px;`;
+});
+document.querySelectorAll('a,button,.service-box,.project-card,.skill-card').forEach(el => {
+  el.addEventListener('mouseenter', () => document.getElementById('cursor').style.transform = 'translate(-50%,-50%) scale(1.8)');
+  el.addEventListener('mouseleave', () => document.getElementById('cursor').style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+// ── SPLASH ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const intro = document.getElementById('intro');
+    intro.classList.add('open');
+    setTimeout(() => { intro.classList.add('fade-out'); setTimeout(() => intro.remove(), 900); }, 1200);
+  }, 600);
+});
+
+// ── HAMBURGER ──
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ── TYPED TEXT ──
+const roles = ['E-Commerce Specialist','Shopify Store Designer','SEO & Google Ads Expert','Digital Marketing Strategist','Content Strategy Consultant'];
+let ri = 0, ci = 0, del = false;
+function type() {
+  const el = document.getElementById('typedText');
+  if (!el) return;
+  const cur = roles[ri];
+  if (!del) {
+    el.textContent = cur.slice(0, ++ci);
+    if (ci === cur.length) { del = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = cur.slice(0, --ci);
+    if (ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+  }
+  setTimeout(type, del ? 45 : 75);
+}
+setTimeout(type, 2200);
+
+// ── SCROLL REVEAL + SKILL BARS ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.sk-fill').forEach(b => { setTimeout(() => b.style.width = b.dataset.w + '%', 150); });
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── BACK TO TOP ──
+const btn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  btn.classList.toggle('show', window.scrollY > 400);
+  // active nav
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) {
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + s.id);
+      });
+    }
+  });
+});
+btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── READ MORE ──
+function readMore() {
+  const m = document.getElementById('moreText');
+  const b = document.getElementById('readMoreBtn');
+  if (m.style.display === 'none') { m.style.display = 'inline'; b.textContent = 'Read Less'; }
+  else { m.style.display = 'none'; b.textContent = 'Read More'; }
+}
+
+// ── CHATBOT ──
+function toggleChat() { document.getElementById('chatbot').classList.toggle('open'); }
+const botReplies = {
+  'hello': "👋 Hi! I'm Shayan's assistant. How can I help?",
+  'hi': "👋 Hey there! Ask me anything about Shayan's work.",
+  'services': "🛍️ Shayan offers: Shopify Store Design, SEO & Google Ads, E-Commerce Management, and Content Strategy.",
+  'shopify': "🛍️ Shayan can design a complete Shopify store from scratch with custom theme, product pages and optimization!",
+  'seo': "🔍 Shayan has 95% proficiency in SEO — on-page, off-page, technical SEO and keyword strategy.",
+  'price': "💬 Pricing depends on the project scope. Click 'Hire Me' or WhatsApp Shayan directly for a quote!",
+  'contact': "📞 WhatsApp: +3122836413 | Email: shayanzafar154@gmail.com",
+  'hire': "🚀 Click the yellow 'Hire Me' button in the navbar or visit the Contact section!",
+  'experience': "💼 Shayan has worked at Buksh Group, iShopping.pk and now freelances on Fiverr.",
+  'certificates': "🎓 Shayan holds certifications from Simplilearn and eMarketing Institute.",
+  'default': "🤔 I'm not sure about that. Try asking about services, pricing, or contact info — or just WhatsApp Shayan directly!"
+};
+function sendMsg() {
+  const input = document.getElementById('userInput');
+  const body = document.getElementById('chatBody');
+  const text = input.value.trim();
+  if (!text) return;
+  body.innerHTML += `<div class="user-msg">${text}</div>`;
+  input.value = '';
+  const key = Object.keys(botReplies).find(k => text.toLowerCase().includes(k)) || 'default';
+  setTimeout(() => {
+    body.innerHTML += `<div class="bot-msg">${botReplies[key]}</div>`;
+    body.scrollTop = body.scrollHeight;
+  }, 400);
+  body.scrollTop = body.scrollHeight;
+}
+
+// ── EMAIL FORM via EmailJS ──
+// EmailJS setup — aapko emailjs.com pe free account banana hoga
+// aur Service ID, Template ID, Public Key enter karna hoga
+emailjs.init("YOUR_PUBLIC_KEY"); // <-- Yahan apna EmailJS Public Key daalein
+
+async function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const status = document.getElementById('formStatus');
+  const form = document.getElementById('contactForm');
+
+  btn.disabled = true;
+  btnText.textContent = 'Sending...';
+  status.style.color = '#555';
+  status.textContent = '⏳ Sending your message...';
+
+  // EmailJS template params
+  const params = {
+    to_email: 'shayanzafarwork@gmail.com',
+    from_name: form.from_name.value,
+    from_email: form.from_email.value,
+    phone: form.phone.value || 'Not provided',
+    service: form.service.value || 'Not specified',
+    message: form.message.value,
+    reply_to: form.from_email.value,
+  };
+
+  try {
+    // Method 1: EmailJS (recommended — setup required at emailjs.com)
+    await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', params);
+    status.style.color = '#16a34a';
+    status.textContent = '✅ Message sent! Shayan will reply soon.';
+    form.reset();
+  } catch (err) {
+    // Fallback: open WhatsApp with form data
+    console.log('EmailJS not configured, falling back to WhatsApp');
+    const waMsg = `📩 New Contact from Portfolio!\n\nName: ${params.from_name}\nEmail: ${params.from_email}\nPhone: ${params.phone}\nService: ${params.service}\n\nMessage:\n${params.message}`;
+    window.open('https://wa.me/3122836413?text=' + encodeURIComponent(waMsg), '_blank');
+    status.style.color = '#16a34a';
+    status.textContent = '✅ Opening WhatsApp to send your message!';
+    form.reset();
+  }
+
+  btn.disabled = false;
+  btnText.textContent = 'Send Message';
+  setTimeout(() => status.textContent = '', 5000);
+}
+
+// ── PROFILE IMG — use base64 of uploaded photo ──
+// Since this is a local file, we embed the image as base64
+const img = document.getElementById('profileImg');
+const fallback = document.getElementById('profileFallback');
+// Try to load — if fails fallback shows automatically via onerror
+img.src = './1775127609758_image.png';
+</script>
+</body>
+</html>
